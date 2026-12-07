@@ -3,6 +3,7 @@ import {
   FileText,
   History,
   LayoutDashboard,
+  Lock,
   LogOut,
   Menu,
   Settings,
@@ -35,8 +36,15 @@ export const DashboardLayout: React.FC = () => {
     { to: '/settings', label: 'Profile & Settings', icon: Settings },
   ];
 
+  const initials = (user?.fullName || 'U')
+    .split(' ')
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
   const renderNavLinks = () => (
-    <nav className="mt-6 flex-1 space-y-1 px-3">
+    <nav className="mt-6 flex-1 space-y-1.5 px-3">
       {navItems.map((item) => {
         const Icon = item.icon;
         return (
@@ -45,10 +53,10 @@ export const DashboardLayout: React.FC = () => {
             to={item.to}
             onClick={() => setMobileOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
+              `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-navy-800 hover:text-white'
+                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-900/30'
+                  : 'text-slate-300 hover:bg-navy-800/80 hover:text-white'
               }`
             }
           >
@@ -62,24 +70,29 @@ export const DashboardLayout: React.FC = () => {
 
   return (
     <div className="flex min-h-screen bg-slate-50">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col bg-navy-900 text-white lg:flex">
-        <div className="flex h-16 items-center border-b border-navy-800 px-5">
+      {/* Desktop Sticky Sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-navy-800 bg-navy-900 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
+        <div className="flex h-16 items-center border-b border-navy-800/90 px-5">
           <Logo dark size="md" />
         </div>
 
         {renderNavLinks()}
 
-        <div className="border-t border-navy-800 p-4">
-          <div className="rounded-xl bg-navy-850 p-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-white">{user?.fullName}</p>
+        <div className="border-t border-navy-800/90 p-4">
+          <div className="rounded-xl border border-navy-700/60 bg-navy-850/90 p-3.5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-600/20 text-xs font-bold text-blue-300">
+                {initials}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1.5">
+                  <p className="truncate text-sm font-semibold text-white">{user?.fullName}</p>
+                  <span className="shrink-0 rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-300">
+                    {user?.role}
+                  </span>
+                </div>
                 <p className="truncate text-xs text-slate-400">{user?.email}</p>
               </div>
-              <span className="shrink-0 rounded bg-blue-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-300">
-                {user?.role}
-              </span>
             </div>
             <button
               type="button"
@@ -97,10 +110,10 @@ export const DashboardLayout: React.FC = () => {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-navy-950/60"
+            className="fixed inset-0 bg-navy-950/65 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-50 flex w-64 flex-col bg-navy-900 text-white">
+          <aside className="relative z-50 flex w-64 flex-col bg-navy-900 text-white shadow-2xl">
             <div className="flex h-16 items-center justify-between border-b border-navy-800 px-5">
               <Logo dark size="sm" />
               <button
@@ -128,18 +141,30 @@ export const DashboardLayout: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
+        {/* Mobile Header */}
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur lg:hidden">
           <Logo size="sm" />
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-50"
           >
             <Menu className="h-5 w-5" />
           </button>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-5 sm:p-8">
+        {/* Desktop Subtle Security Status Bar */}
+        <div className="hidden h-12 items-center justify-between border-b border-slate-200/80 bg-white px-8 lg:flex">
+          <span className="text-xs font-medium text-slate-500">
+            Confidential Document Governance Workspace
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+            <Lock className="h-3 w-3" />
+            Server Session Verified
+          </span>
+        </div>
+
+        <main className="animate-fade-in mx-auto w-full max-w-7xl flex-1 p-5 sm:p-8">
           <Outlet />
         </main>
       </div>

@@ -96,7 +96,7 @@ export const MyDocumentsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setUploadOpen(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+          className="tv-btn-primary"
         >
           <Upload className="h-4 w-4" />
           Upload Document
@@ -109,7 +109,7 @@ export const MyDocumentsPage: React.FC = () => {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="tv-card overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-sm text-slate-500">Loading your vault...</div>
         ) : documents.length === 0 ? (

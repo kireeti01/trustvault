@@ -19,15 +19,12 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       {/* Top Navigation */}
-      <header className="border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo size="md" />
           <div className="flex items-center gap-3">
             {user ? (
-              <Link
-                to="/dashboard"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
-              >
+              <Link to="/dashboard" className="tv-btn-primary">
                 Open Vault
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -35,14 +32,11 @@ export const LandingPage: React.FC = () => {
               <>
                 <Link
                   to="/login"
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  className="rounded-xl px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-navy-900"
                 >
                   Log in
                 </Link>
-                <Link
-                  to="/register"
-                  className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-navy-800"
-                >
+                <Link to="/register" className="tv-btn-navy">
                   Create Account
                 </Link>
               </>
@@ -52,14 +46,14 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 text-xs font-medium text-blue-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
+      <section className="bg-vault-hero relative overflow-hidden py-20 text-white sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-300 backdrop-blur-sm">
+              <ShieldCheck className="h-3.5 w-3.5 text-blue-400" />
               Server-Enforced Authorization &amp; Tamper-Evident Audit Ledger
             </div>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
               Your Documents.
               <br />
               Your Permissions.
@@ -81,10 +75,56 @@ export const LandingPage: React.FC = () => {
               </Link>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-navy-700 bg-navy-850 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:bg-navy-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-navy-700 bg-navy-850/90 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-navy-800"
               >
                 Sign In to Existing Vault
               </Link>
+            </div>
+          </div>
+
+          {/* Enterprise Security Architecture Preview Card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-navy-700/80 bg-navy-850/85 p-6 shadow-2xl backdrop-blur">
+              <div className="flex items-center justify-between border-b border-navy-700/80 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
+                    <Lock className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      Zero-Trust Policy Engine
+                    </p>
+                    <p className="text-[11px] text-slate-400">Live PostgreSQL Authorization</p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Enforced
+                </span>
+              </div>
+
+              <div className="mt-4 space-y-2.5 text-xs">
+                {[
+                  { gate: 'G1', label: 'Session & Ownership Verification', state: '200 / 403' },
+                  { gate: 'G2', label: 'Immediate Permission Revocation', state: '0 ms lag' },
+                  { gate: 'G3', label: 'View-Only Download Blocking', state: 'Inline Only' },
+                  { gate: 'G4', label: 'Owner-Only Share & Delete', state: 'Row Locked' },
+                  { gate: 'G5', label: 'SHA-256 Append-Only Audit Chain', state: 'Verified' },
+                ].map((row) => (
+                  <div
+                    key={row.gate}
+                    className="flex items-center justify-between rounded-xl border border-navy-700/60 bg-navy-900/70 px-3.5 py-2.5"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="rounded bg-blue-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-blue-300">
+                        {row.gate}
+                      </span>
+                      <span className="font-medium text-slate-200">{row.label}</span>
+                    </div>
+                    <span className="font-mono text-[11px] text-emerald-400">{row.state}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -127,10 +167,7 @@ export const LandingPage: React.FC = () => {
             ].map((feature) => {
               const Icon = feature.icon;
               return (
-                <div
-                  key={feature.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-200 hover:shadow-md"
-                >
+                <div key={feature.title} className="tv-card-interactive p-6">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                     <Icon className="h-5 w-5" />
                   </div>
@@ -144,7 +181,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* How It Works & Security Guarantees */}
-      <section className="border-t border-slate-200 bg-slate-50 py-20">
+      <section className="border-t border-slate-200 bg-slate-50/80 py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <h2 className="text-2xl font-bold text-navy-900">How TrustVault Works</h2>
@@ -167,19 +204,19 @@ export const LandingPage: React.FC = () => {
                 },
               ].map((item) => (
                 <div key={item.step} className="flex gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-900 font-mono text-xs font-bold text-blue-400">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-900 font-mono text-xs font-bold text-blue-400 shadow-sm">
                     {item.step}
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-navy-900">{item.title}</h3>
-                    <p className="mt-1 text-sm text-slate-600">{item.desc}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+          <div className="tv-card p-8">
             <div className="flex items-center gap-2.5 text-sm font-semibold text-navy-900">
               <Lock className="h-4 w-4 text-blue-600" />
               Hard-Gate Security Guarantees

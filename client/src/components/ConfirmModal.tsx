@@ -25,8 +25,8 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-2xl">
+    <div className="tv-modal-backdrop">
+      <div className="tv-modal-panel max-w-md p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div

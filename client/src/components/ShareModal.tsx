@@ -69,8 +69,8 @@ export const ShareModal: React.FC<ShareModalProps> = ({ document, onClose, onSha
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+    <div className="tv-modal-backdrop">
+      <div className="tv-modal-panel max-w-md p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -101,7 +101,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ document, onClose, onSha
               type="email"
               placeholder="colleague@company.com"
               {...register('email')}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="tv-input mt-1.5"
             />
             {errors.email && (
               <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>

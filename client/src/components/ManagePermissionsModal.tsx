@@ -65,8 +65,8 @@ export const ManagePermissionsModal: React.FC<ManagePermissionsModalProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
-        <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div className="tv-modal-backdrop">
+        <div className="tv-modal-panel max-w-xl p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 text-white">

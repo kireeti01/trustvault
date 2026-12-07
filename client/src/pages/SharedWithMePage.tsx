@@ -63,7 +63,7 @@ export const SharedWithMePage: React.FC = () => {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="tv-card overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-sm text-slate-500">Loading shared documents...</div>
         ) : documents.length === 0 ? (

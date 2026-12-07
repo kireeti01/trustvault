@@ -56,8 +56,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({ open, onClose, onUploa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+    <div className="tv-modal-backdrop">
+      <div className="tv-modal-panel max-w-lg p-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">Upload Confidential Document</h2>

@@ -109,7 +109,7 @@ export const AuditLogsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => void loadAudit()}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
+          className="tv-btn-secondary"
         >
           <RefreshCw className="h-4 w-4" />
           Refresh
@@ -149,7 +149,7 @@ export const AuditLogsPage: React.FC = () => {
       )}
 
       {/* Filters */}
-      <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+      <div className="tv-card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
             <Filter className="h-3.5 w-3.5" />
@@ -215,7 +215,7 @@ export const AuditLogsPage: React.FC = () => {
       )}
 
       {/* Read-only Audit Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="tv-card overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-sm text-slate-500">Loading audit ledger...</div>
         ) : logs.length === 0 ? (

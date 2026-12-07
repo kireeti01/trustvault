@@ -61,7 +61,7 @@ export const DashboardPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setUploadOpen(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+          className="tv-btn-primary"
         >
           <Upload className="h-4 w-4" />
           Upload Document
@@ -76,63 +76,59 @@ export const DashboardPage: React.FC = () => {
 
       {/* Stat Cards */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Link
-          to="/documents"
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md"
-        >
+        <Link to="/documents" className="tv-card-interactive p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Owned Documents
             </span>
-            <FileText className="h-5 w-5 text-blue-600" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+              <FileText className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-3 text-3xl font-bold text-navy-900">
+          <p className="mt-3 text-3xl font-bold tabular-nums text-navy-900">
             {loading ? '—' : owned.length}
           </p>
           <p className="mt-1 text-xs text-slate-500">Private vault items you control</p>
         </Link>
 
-        <Link
-          to="/documents"
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md"
-        >
+        <Link to="/documents" className="tv-card-interactive p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Shared With Others
             </span>
-            <Users className="h-5 w-5 text-indigo-600" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+              <Users className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-3 text-3xl font-bold text-navy-900">
+          <p className="mt-3 text-3xl font-bold tabular-nums text-navy-900">
             {loading ? '—' : sharedWithOthersCount}
           </p>
           <p className="mt-1 text-xs text-slate-500">Owned docs with active grants</p>
         </Link>
 
-        <Link
-          to="/shared"
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md"
-        >
+        <Link to="/shared" className="tv-card-interactive p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Shared With You
             </span>
-            <Share2 className="h-5 w-5 text-emerald-600" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+              <Share2 className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-3 text-3xl font-bold text-navy-900">
+          <p className="mt-3 text-3xl font-bold tabular-nums text-navy-900">
             {loading ? '—' : shared.length}
           </p>
           <p className="mt-1 text-xs text-slate-500">Collaborator documents granted to you</p>
         </Link>
 
-        <Link
-          to="/audit"
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md"
-        >
+        <Link to="/audit" className="tv-card-interactive p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Security Posture
             </span>
-            <ShieldCheck className="h-5 w-5 text-emerald-600" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+              <ShieldCheck className="h-4 w-4" />
+            </div>
           </div>
           <p className="mt-3 text-lg font-bold text-emerald-700">Zero-Trust Active</p>
           <p className="mt-1 text-xs text-slate-500">Live DB authz &amp; SHA-256 ledger</p>
@@ -140,7 +136,7 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Recent Activities */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="tv-card overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <div className="flex items-center gap-2">
             <History className="h-4 w-4 text-blue-600" />

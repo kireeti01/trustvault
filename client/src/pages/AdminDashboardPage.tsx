@@ -77,7 +77,7 @@ export const AdminDashboardPage: React.FC = () => {
           type="button"
           disabled={verifying}
           onClick={handleRunVerification}
-          className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-navy-800 disabled:opacity-50"
+          className="tv-btn-navy"
         >
           <ShieldCheck className="h-4 w-4 text-blue-400" />
           {verifying ? 'Verifying Hash Chain...' : 'Verify Audit Chain'}
@@ -156,8 +156,8 @@ export const AdminDashboardPage: React.FC = () => {
           return (
             <div
               key={card.label}
-              className={`rounded-2xl border bg-white p-5 shadow-sm ${
-                card.alert ? 'border-rose-200' : 'border-slate-200'
+              className={`tv-card p-5 ${
+                card.alert ? 'border-rose-200' : ''
               }`}
             >
               <div className="flex items-center justify-between">
@@ -169,7 +169,7 @@ export const AdminDashboardPage: React.FC = () => {
                 />
               </div>
               <p
-                className={`mt-3 text-2xl font-bold ${
+                className={`mt-3 text-2xl font-bold tabular-nums ${
                   card.alert ? 'text-rose-700' : 'text-navy-900'
                 }`}
               >

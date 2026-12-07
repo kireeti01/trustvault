@@ -56,98 +56,99 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-12">
-      <div className="mx-auto w-full max-w-md">
+    <div className="bg-auth-surface flex min-h-screen flex-col justify-center px-4 py-12">
+      <div className="animate-fade-in mx-auto w-full max-w-md">
         <div className="mb-8 flex justify-center">
           <Link to="/">
             <Logo size="lg" />
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
-            <ShieldCheck className="h-4 w-4" />
-            Create Your Vault Account
-          </div>
-          <h1 className="mt-2 text-2xl font-bold text-navy-900">Get started with TrustVault</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Passwords are hashed with Argon2id and sessions use HTTP-only cookies.
-          </p>
-
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700">Full Name</label>
-              <input
-                type="text"
-                placeholder="Alice Mercer"
-                {...register('fullName')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
-              />
-              {errors.fullName && (
-                <p className="mt-1 text-xs text-rose-600">{errors.fullName.message}</p>
-              )}
+        <div className="tv-card overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-navy-900 via-blue-600 to-navy-900" />
+          <div className="p-8">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+              <ShieldCheck className="h-4 w-4" />
+              Create Your Vault Account
             </div>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-navy-900">
+              Get started with TrustVault
+            </h1>
+            <p className="mt-1 text-sm text-slate-500">
+              Passwords are hashed with Argon2id and sessions use HTTP-only cookies.
+            </p>
 
-            <div>
-              <label className="block text-sm font-medium text-slate-700">Work Email</label>
-              <input
-                type="email"
-                placeholder="alice@company.com"
-                {...register('email')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
-              />
-              {errors.email && (
-                <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>
-              )}
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-700">Password</label>
-              <input
-                type="password"
-                placeholder="Min 10 chars, upper, lower, number & symbol"
-                {...register('password')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
-              />
-              {errors.password && (
-                <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>
-              )}
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-700">Confirm Password</label>
-              <input
-                type="password"
-                placeholder="Re-enter password"
-                {...register('confirmPassword')}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
-              />
-              {errors.confirmPassword && (
-                <p className="mt-1 text-xs text-rose-600">{errors.confirmPassword.message}</p>
-              )}
-            </div>
-
-            {serverError && (
-              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
-                {serverError}
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700">Full Name</label>
+                <input
+                  type="text"
+                  placeholder="Alice Mercer"
+                  {...register('fullName')}
+                  className="tv-input mt-1"
+                />
+                {errors.fullName && (
+                  <p className="mt-1 text-xs text-rose-600">{errors.fullName.message}</p>
+                )}
               </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full rounded-lg bg-navy-900 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800 disabled:opacity-50"
-            >
-              {isSubmitting ? 'Creating Secure Account...' : 'Create Account'}
-            </button>
-          </form>
+              <div>
+                <label className="block text-sm font-medium text-slate-700">Work Email</label>
+                <input
+                  type="email"
+                  placeholder="alice@company.com"
+                  {...register('email')}
+                  className="tv-input mt-1"
+                />
+                {errors.email && (
+                  <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>
+                )}
+              </div>
 
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-blue-600 hover:text-blue-700">
-              Sign in
-            </Link>
-          </p>
+              <div>
+                <label className="block text-sm font-medium text-slate-700">Password</label>
+                <input
+                  type="password"
+                  placeholder="Min 10 chars, upper, lower, number & symbol"
+                  {...register('password')}
+                  className="tv-input mt-1"
+                />
+                {errors.password && (
+                  <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700">Confirm Password</label>
+                <input
+                  type="password"
+                  placeholder="Re-enter password"
+                  {...register('confirmPassword')}
+                  className="tv-input mt-1"
+                />
+                {errors.confirmPassword && (
+                  <p className="mt-1 text-xs text-rose-600">{errors.confirmPassword.message}</p>
+                )}
+              </div>
+
+              {serverError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                  {serverError}
+                </div>
+              )}
+
+              <button type="submit" disabled={isSubmitting} className="tv-btn-navy w-full py-2.5">
+                {isSubmitting ? 'Creating Secure Account...' : 'Create Account'}
+              </button>
+            </form>
+
+            <p className="mt-6 text-center text-sm text-slate-600">
+              Already have an account?{' '}
+              <Link to="/login" className="font-semibold text-blue-600 hover:text-blue-700">
+                Sign in
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

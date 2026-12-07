@@ -88,8 +88,8 @@ export const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
   const isText = document.mimeType === 'text/plain';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/75 p-4 backdrop-blur-sm">
-      <div className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+    <div className="tv-modal-backdrop">
+      <div className="tv-modal-panel flex h-[85vh] max-w-4xl flex-col overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-200 bg-navy-900 px-5 py-3.5 text-white">
           <div className="flex items-center gap-3 overflow-hidden">
             <FileText className="h-5 w-5 shrink-0 text-blue-400" />
