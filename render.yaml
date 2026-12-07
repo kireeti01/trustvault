@@ -10,7 +10,9 @@ services:
       - key: NODE_ENV
         value: production
       - key: STORAGE_PROVIDER
-        value: supabase
+        value: local
+      - key: LOCAL_STORAGE_DIR
+        value: ./storage_private
       - key: COOKIE_SAME_SITE
         value: none
       - key: COOKIE_SECURE
@@ -23,12 +25,6 @@ services:
         sync: false
       - key: CSRF_SECRET
         generateValue: true
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false
-      - key: SUPABASE_STORAGE_BUCKET
-        value: trustvault-private
 
 databases:
   - name: trustvault-db
