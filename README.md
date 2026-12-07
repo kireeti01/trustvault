@@ -4,6 +4,11 @@
 
 TrustVault is a security-first confidential document-sharing platform built with React, TypeScript, Tailwind CSS, Express.js, PostgreSQL, Prisma ORM, and private object storage. Every authorization check, permission boundary, immediate revocation, and SHA-256 hash-chained audit record is enforced on the backend.
 
+## Live Deployment
+
+- **Live App (Vercel):** https://trustvault-khaki.vercel.app
+- **Backend API (Render):** https://trustvault-2-erlj.onrender.com ([Health Check](https://trustvault-2-erlj.onrender.com/api/health))
+
 ---
 
 ## Technology Stack
