@@ -3,8 +3,8 @@ services:
     name: trustvault-api
     runtime: node
     plan: free
-    buildCommand: npm install --include=dev && npm --prefix server install --include=dev && npx prisma generate --schema=prisma/schema.prisma && npx prisma migrate deploy --schema=prisma/schema.prisma && npm --prefix server run build
-    startCommand: npm --prefix server run start
+    buildCommand: npm install --include=dev && npm --prefix server install --include=dev && npx prisma generate --schema=prisma/schema.prisma && npm --prefix server run build
+    startCommand: npx prisma migrate deploy --schema=prisma/schema.prisma && npm --prefix server run start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -16,7 +16,9 @@ services:
       - key: COOKIE_SECURE
         value: "true"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: trustvault-db
+          property: connectionString
       - key: CORS_ORIGIN
         sync: false
       - key: CSRF_SECRET
@@ -27,3 +29,9 @@ services:
         sync: false
       - key: SUPABASE_STORAGE_BUCKET
         value: trustvault-private
+
+databases:
+  - name: trustvault-db
+    databaseName: trustvault
+    user: trustvault
+    plan: free
