@@ -287,21 +287,48 @@ describe('TrustVault Security, Authorization & Audit Integration Tests', () => {
 
   it('TEST 10: Audit modification rejected by API (no endpoints) and PostgreSQL triggers', async () => {
     const alice = await registerAndAuthenticate('Alice Mercer', 'alice@trustvault.test');
-    await uploadSamplePdf(alice);
+    const docId = await uploadSamplePdf(alice);
 
     const logEntry = await prisma.auditLog.findFirstOrThrow();
 
-    // No edit or delete endpoints exist on API
-    const patchRes = await alice.agent
+    // Ordinary user is blocked from admin audit namespace (403) and document audit has no mutation routes (404)
+    await alice.agent
       .patch(`/api/admin/audit/${logEntry.id}`)
       .set('X-CSRF-Token', alice.csrfToken)
-      .send({ action: 'LOGIN' });
-    expect(patchRes.status).toBe(404);
+      .send({ action: 'LOGIN' })
+      .expect(403);
 
-    const deleteRes = await alice.agent
+    await alice.agent
+      .delete(`/api/documents/${docId}/audit/${logEntry.id}`)
+      .set('X-CSRF-Token', alice.csrfToken)
+      .expect(404);
+
+    // Even an ADMIN cannot edit or delete audit entries (no endpoint exists -> 404)
+    const adminPassHash = await hashPassword(STRONG_PASS);
+    await prisma.user.create({
+      data: {
+        fullName: 'Security Admin',
+        email: 'admin-audit-test@trustvault.test',
+        passwordHash: adminPassHash,
+        role: Role.ADMIN,
+      },
+    });
+    const adminAgent = request.agent(app);
+    const adminLogin = await adminAgent
+      .post('/api/auth/login')
+      .send({ email: 'admin-audit-test@trustvault.test', password: STRONG_PASS })
+      .expect(200);
+
+    await adminAgent
+      .patch(`/api/admin/audit/${logEntry.id}`)
+      .set('X-CSRF-Token', adminLogin.body.csrfToken)
+      .send({ action: 'LOGIN' })
+      .expect(404);
+
+    await adminAgent
       .delete(`/api/admin/audit/${logEntry.id}`)
-      .set('X-CSRF-Token', alice.csrfToken);
-    expect(deleteRes.status).toBe(404);
+      .set('X-CSRF-Token', adminLogin.body.csrfToken)
+      .expect(404);
 
     // Database triggers reject direct UPDATE and DELETE
     await expect(
