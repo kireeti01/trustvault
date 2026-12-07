@@ -2,7 +2,7 @@
 
 This log documents key architectural and security engineering decisions during the development of TrustVault on **2026-12-07**, highlighting subtle vulnerabilities or flaws caught during review and how each was corrected.
 
-> **Note on Commit Links:** Replace `<github-repo-url>` with your private GitHub repository URL after pushing (`git remote add origin <github-repo-url>`). Local commit SHAs below match `git log` in this repository.
+> **Repository:** [`https://github.com/kireeti01/trustvault`](https://github.com/kireeti01/trustvault) — Local commit SHAs below match `git log` in this repository.
 
 ---
 
@@ -20,7 +20,7 @@ This log documents key architectural and security engineering decisions during t
   - Removed destructive foreign key cascades on `AuditLog.documentId` and `AuditLog.targetUserId` (keeping both indexed as immutable UUID snapshots alongside `filename` metadata).
   - Added a strictly monotonic `sequenceNumber` (`BIGINT UNIQUE`) serialized by PostgreSQL `pg_advisory_xact_lock(78249103)` inside every audit write transaction.
   - Added PostgreSQL `BEFORE UPDATE OR DELETE` triggers (`trg_audit_logs_no_update`, `trg_audit_logs_no_delete`) in the initial migration.
-- **Relevant Commit:** [`0482a29`](<github-repo-url>/commit/0482a29) — `chore: initialize TrustVault project structure, Prisma schema, and append-only audit triggers`
+- **Relevant Commit:** [`0482a29`](https://github.com/kireeti01/trustvault/commit/0482a29) — `chore: initialize TrustVault project structure, Prisma schema, and append-only audit triggers`
 
 ---
 
@@ -36,7 +36,7 @@ This log documents key architectural and security engineering decisions during t
 - **How It Was Corrected:**
   - Implemented recursive key-sorting `canonicalizeJson()` in `server/src/utils/crypto.ts` used identically during both `recordAuditEvent` and `verifyAuditChain`.
   - Passed explicit JavaScript `Date` instances (`TIMESTAMPTZ(3)`) into `computeAuditHash()` so `createdAt.toISOString()` round-trips deterministically.
-- **Relevant Commit:** [`4e04e0d`](<github-repo-url>/commit/4e04e0d) — `feat(server): implement auth, HMAC CSRF, centralized authorization, private storage, and SHA-256 audit ledger`
+- **Relevant Commit:** [`4e04e0d`](https://github.com/kireeti01/trustvault/commit/4e04e0d) — `feat(server): implement auth, HMAC CSRF, centralized authorization, private storage, and SHA-256 audit ledger`
 
 ---
 
@@ -51,7 +51,7 @@ This log documents key architectural and security engineering decisions during t
 - **How It Was Corrected:**
   - Derived the CSRF token server-side via `HMAC-SHA256(CSRF_SECRET, session.id)` (`generateCsrfToken` / `verifyCsrfToken` using `crypto.timingSafeEqual`).
   - Returned `csrfToken` in JSON from `/api/auth/login`, `/api/auth/register`, and `/api/auth/me`, stored strictly in React in-memory state (`client/src/services/api.ts`), and validated on every mutating request alongside `Origin` checks against `CORS_ORIGIN`.
-- **Relevant Commits:** [`4e04e0d`](<github-repo-url>/commit/4e04e0d) and [`ad62611`](<github-repo-url>/commit/ad62611)
+- **Relevant Commits:** [`4e04e0d`](https://github.com/kireeti01/trustvault/commit/4e04e0d) and [`ad62611`](https://github.com/kireeti01/trustvault/commit/ad62611)
 
 ---
 
@@ -68,7 +68,7 @@ This log documents key architectural and security engineering decisions during t
   - Replaced unique constraints with a PostgreSQL partial unique index (`WHERE is_active = true`) so revoked grants remain immutable history while enforcing at most one active grant per `(document_id, granted_user_id)`.
   - Added `SELECT ... FOR UPDATE` row locking on the parent `documents` row inside `shareDocument`, `revokeDocumentPermission`, and `deleteDocument` transactions.
   - Restricted `SHARE` strictly to `isOwner` and `DOWNLOAD` strictly to `isOwner || DOWNLOAD`, logging every denial as `FAILED_ACCESS_ATTEMPT`.
-- **Relevant Commits:** [`0482a29`](<github-repo-url>/commit/0482a29), [`4e04e0d`](<github-repo-url>/commit/4e04e0d), and [`8344bff`](<github-repo-url>/commit/8344bff)
+- **Relevant Commits:** [`0482a29`](https://github.com/kireeti01/trustvault/commit/0482a29), [`4e04e0d`](https://github.com/kireeti01/trustvault/commit/4e04e0d), and [`8344bff`](https://github.com/kireeti01/trustvault/commit/8344bff)
 
 ---
 
@@ -85,4 +85,4 @@ This log documents key architectural and security engineering decisions during t
   - Upgraded `multer` to `^2.0.0`.
   - Implemented `validateUploadedFile()` (`server/src/utils/fileValidation.ts`) verifying extension, MIME type, AND binary magic-byte signatures (`%PDF-`, PNG header, JPEG SOI, OLE DOC header, DOCX PK zip header, UTF-8 text without NUL bytes).
   - Enforced `X-Content-Type-Options: nosniff`, `Cache-Control: no-store`, and `Content-Security-Policy: default-src 'none'; sandbox` on `/api/documents/:id/view`.
-- **Relevant Commits:** [`4e04e0d`](<github-repo-url>/commit/4e04e0d) and [`8344bff`](<github-repo-url>/commit/8344bff)
+- **Relevant Commits:** [`4e04e0d`](https://github.com/kireeti01/trustvault/commit/4e04e0d) and [`8344bff`](https://github.com/kireeti01/trustvault/commit/8344bff)

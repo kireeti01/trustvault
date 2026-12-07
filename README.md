@@ -117,15 +117,15 @@ All 16 integration test blocks (TEST 1 through TEST 15 + CSRF/magic-byte/RBAC/ra
 ### Database & Storage (Supabase)
 1. Create a Supabase project.
 2. Create a **Private** Storage bucket named `trustvault-private` (ensure Public bucket is **OFF**).
-3. Copy the PostgreSQL connection string (`DATABASE_URL`), `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Copy the PostgreSQL **Direct Connection** or **Session Pooler** URL (port `5432` — do **not** use Transaction Pooler port `6543` for Prisma migrations), `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`.
 4. Run `npx prisma migrate deploy --schema=prisma/schema.prisma` against your Supabase PostgreSQL URL.
 
 ### Backend (Render)
 1. Create a Web Service pointing to this repository (or use the included `render.yaml` blueprint).
 2. Set environment variables:
    - `NODE_ENV=production`
-   - `DATABASE_URL=<supabase-postgres-url>`
-   - `CORS_ORIGIN=https://<your-vercel-domain>.vercel.app`
+   - `DATABASE_URL=<supabase-postgres-session-or-direct-url>`
+   - `CORS_ORIGIN=https://<your-vercel-domain>.vercel.app` (exact origin, no trailing slash)
    - `CSRF_SECRET=<strong-random-64-char-hex>`
    - `COOKIE_SAME_SITE=none`
    - `COOKIE_SECURE=true`
@@ -133,8 +133,8 @@ All 16 integration test blocks (TEST 1 through TEST 15 + CSRF/magic-byte/RBAC/ra
    - `SUPABASE_URL=<your-supabase-url>`
    - `SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key>`
    - `SUPABASE_STORAGE_BUCKET=trustvault-private`
-3. Build command:
-   `npm install && npm --prefix server install && npx prisma generate --schema=prisma/schema.prisma && npx prisma migrate deploy --schema=prisma/schema.prisma && npm --prefix server run build`
+3. Build command (`--include=dev` ensures `prisma`, `typescript`, and `@types/*` install even when `NODE_ENV=production` is set):
+   `npm install --include=dev && npm --prefix server install --include=dev && npx prisma generate --schema=prisma/schema.prisma && npx prisma migrate deploy --schema=prisma/schema.prisma && npm --prefix server run build`
 4. Start command:
    `npm --prefix server run start`
 
